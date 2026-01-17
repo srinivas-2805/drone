@@ -1,3 +1,8 @@
-
+# Firebase / Google secrets
+firebaseConfig.json
 **/firebaseConfig.json
-*.json
+
+# Service account keys
+*.key.json
+*.secret.json
+
