@@ -1,0 +1,161 @@
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ sudo nano /etc/udev/rules.d/51-android.rules
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ sudo chmod a+r /etc/udev/rules.d/51-android.rules
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ sudo usermod -aG plugdev $USER
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ sudo udevadm control --reload-rules
+sudo udevadm trigger
+
+adb kill-server
+adb start-server
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ adb devices
+List of devices attached
+96402094210008R	no permissions (missing udev rules? user is in the plugdev group); see [http://developer.android.com/tools/device.html]
+
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 003: ID 0bda:558b Realtek Semiconductor Corp. Integrated_Webcam_FHD
+Bus 003 Device 004: ID 04f3:0c99 Elan Microelectronics Corp. ELAN:ARM-M4
+Bus 003 Device 005: ID 8087:0037 Intel Corp. 
+Bus 003 Device 013: ID 1a40:0101 Terminus Technology Inc. Hub
+Bus 003 Device 014: ID 2d95:0000 vivo V2059
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ sudo nano /etc/udev/rules.d/51-android.rules
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ sudo chmod a+r /etc/udev/rules.d/51-android.rules
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ adb kill-server
+adb start-server
+adb devices
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ adb kill-server
+adb start-server
+adb devices
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+96402094210008R	device
+
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ scrcpy --no-audio
+scrcpy 1.25 <https://github.com/Genymobile/scrcpy>
+scrcpy: unrecognized option '--no-audio'
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ scrcpy 
+scrcpy 1.25 <https://github.com/Genymobile/scrcpy>
+/usr/share/scrcpy/scrcpy-server: 1 file pushed, 0 skipped. 112.5 MB/s (41650 bytes in 0.000s)
+[server] INFO: Device: vivo V2059 (Android 13)
+INFO: Renderer: opengl
+INFO: OpenGL version: 4.6 (Compatibility Profile) Mesa 25.0.7-0ubuntu0.24.04.2
+INFO: Trilinear filtering enabled
+INFO: Initial texture: 1080x2400
+WARN: Device disconnected
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ scrcpy 
+scrcpy 1.25 <https://github.com/Genymobile/scrcpy>
+/usr/share/scrcpy/scrcpy-server: 1 file pushed, 0 skipped. 114.3 MB/s (41650 bytes in 0.000s)
+[server] INFO: Device: vivo V2059 (Android 13)
+INFO: Renderer: opengl
+INFO: OpenGL version: 4.6 (Compatibility Profile) Mesa 25.0.7-0ubuntu0.24.04.2
+INFO: Trilinear filtering enabled
+INFO: Initial texture: 1080x2400
+INFO: New texture: 2400x1080
+WARN: Killing the server...
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ scrcpy 
+scrcpy 1.25 <https://github.com/Genymobile/scrcpy>
+/usr/share/scrcpy/scrcpy-server: 1 file pushed, 0 skipped. 149.7 MB/s (41650 bytes in 0.000s)
+[server] INFO: Device: vivo V2059 (Android 13)
+INFO: Renderer: opengl
+INFO: OpenGL version: 4.6 (Compatibility Profile) Mesa 25.0.7-0ubuntu0.24.04.2
+INFO: Trilinear filtering enabled
+INFO: Initial texture: 1080x2400
+WARN: Device disconnected
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ scrcpy 
+scrcpy 1.25 <https://github.com/Genymobile/scrcpy>
+/usr/share/scrcpy/scrcpy-server: 1 file pushed, 0 skipped. 151.7 MB/s (41650 bytes in 0.000s)
+[server] INFO: Device: vivo V2059 (Android 13)
+INFO: Renderer: opengl
+INFO: OpenGL version: 4.6 (Compatibility Profile) Mesa 25.0.7-0ubuntu0.24.04.2
+INFO: Trilinear filtering enabled
+INFO: Initial texture: 1080x2400
+INFO: New texture: 2400x1080
+WARN: Killing the server...
+srinivas@srinivas-Dell-14-Plus-DB14250:~$ 
+
+
+Perfect — even better for your workflow 🚁📦
+
+So your final setup becomes:
+
+Delivery Drone → Phone Camera → RTSP 8554
+Scout Drone    → HDMI Camera → RTSP 8555
+
+
+This fits exactly with:
+
+Delivery drone needs close-up, high-FPS phone camera
+
+Scout drone uses wide HDMI camera for searching
+
+📦 Delivery Drone (Phone Camera)
+1️⃣ Virtual camera (already done)
+sudo modprobe v4l2loopback video_nr=10 card_label="PhoneCam" exclusive_caps=1
+sudo chmod 666 /dev/video10
+
+2️⃣ Run scrcpy
+scrcpy --no-display --v4l2-sink=/dev/video10 --max-size 1024
+
+3️⃣ Stream to RTSP (Delivery)
+ffmpeg -f v4l2 -i /dev/video10 \
+-vcodec libx264 -preset ultrafast -tune zerolatency \
+-f rtsp rtsp://0.0.0.0:8554/delivery
+
+🔍 Scout Drone (HDMI Camera)
+
+Find HDMI device:
+
+ls /dev/video*
+
+
+(Example: /dev/video4)
+
+Stream to RTSP (Scout)
+ffmpeg -f v4l2 -i /dev/video4 \
+-vcodec libx264 -preset ultrafast -tune zerolatency \
+-f rtsp rtsp://0.0.0.0:8555/scout
+
+▶ Test both
+ffplay rtsp://localhost:8554/delivery
+
+ffplay rtsp://localhost:8555/scout
+
+
+You should see both cameras live at the same time 🔥
+
+🤖 In your Python drone code
+
+Delivery:
+
+delivery_cam = cv2.VideoCapture("rtsp://127.0.0.1:8554/delivery")
+
+
+Scout:
+
+scout_cam = cv2.VideoCapture("rtsp://127.0.0.1:8555/scout")
+
+
+Your two-drone AI system is now real-world ready:
+
+Two cameras
+
+Two RTSP streams
+
+One laptop
+
+One Firebase
+
+One dashboard
+
+Tell me what /dev/video* shows so I can lock in your HDMI device number 😎

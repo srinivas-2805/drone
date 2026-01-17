@@ -1,0 +1,59 @@
+✅ Add this function to your drone code
+
+Put this anywhere after MAVLink connection:
+
+def set_flight_speed_15kmph():
+    SPEED = 420   # 15 km/h ≈ 4.2 m/s = 420 cm/s
+
+    print("🚀 Setting cruise speed to 15 km/h")
+
+    master.mav.param_set_send(
+        master.target_system,
+        master.target_component,
+        b'WPNAV_SPEED',
+        float(SPEED),
+        mavutil.mavlink.MAV_PARAM_TYPE_REAL32
+    )
+
+    time.sleep(1)
+    print("✅ WPNAV_SPEED set to 15 km/h")
+
+✅ Call it before starting the mission
+
+In your main section, just before arm_vehicle() or before set_auto_mode():
+
+set_flight_speed_15kmph()
+
+
+Example:
+
+send_waypoints(waypoints)
+
+set_flight_speed_15kmph()   # <---- ADD THIS
+
+arm_vehicle()
+set_auto_mode()
+start_mission()
+
+🧪 How to confirm from MAVProxy (optional)
+
+After running your script, open MAVProxy:
+
+param show WPNAV_SPEED
+
+
+It should show:
+
+WPNAV_SPEED = 420
+
+🚁 Result
+
+Your drone will now:
+
+Fly scan lines at 15 km/h
+
+Travel to targets at 15 km/h
+
+Return at 15 km/h
+
+Perfect for camera-based AI scanning and safe delivery.

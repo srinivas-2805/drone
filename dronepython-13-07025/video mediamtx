@@ -1,0 +1,92 @@
+Install MediaMTX
+sudo snap install mediamtx
+snap run mediamtx
+
+Start HDMI → RTSP stream
+
+(Your capture card = /dev/video2 usually)
+
+ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video2 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+ffmpeg -f v4l2 \
+-input_format mjpeg \
+-video_size 1280x720 \
+-framerate 30 \
+-i /dev/video2 \
+-c:v copy \
+-f rtsp rtsp://127.0.0.1:8554/drone
+
+
+For getting with low latency
+
+
+ffmpeg -fflags nobuffer -flags low_delay \
+-analyzeduration 0 -probesize 32 \
+-f v4l2 -input_format mjpeg -video_size 1280x720 -framerate 30 \
+-i /dev/video4 \
+-c:v copy -tune zerolatency -preset ultrafast \
+-f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/drone
+
+
+cap = cv2.VideoCapture("rtsp://127.0.0.1:8554/drone", cv2.CAP_FFMPEG)
+cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+cap.set(cv2.CAP_PROP_FPS, 30)
+
+
+ffplay -fflags nobuffer -flags low_delay rtsp://127.0.0.1:8554/drone
+
+
+
+
+
+Test:
+
+ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -framerate 30 -i /dev/video4 -c:v copy -f rtsp rtsp://127.0.0.1:8554/drone
+
+ffplay -rtsp_transport tcp rtsp://127.0.0.1:8554/drone
+
+
+You must see live video.
+
+To list devices showing video
+
+v4l2-ctl --list-devices
+
+
+
+
+
+
+
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ snap run mediamtx
+2026/01/08 16:46:19 INF MediaMTX 0.1
+
+2026/01/08 16:46:19 INF configuration loaded from /var/snap/mediamtx/common/mediamtx.yml
+2026/01/08 16:46:19 ERR listen udp :8000: bind: address already in use
+2026/01/08 16:46:19 INF waiting for running hooks
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ kill -9 8000
+bash: kill: (8000) - No such process
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$     
+[sudo] password for srinivas: 
+Sorry, try again.
+[sudo] password for srinivas: 
+COMMAND  PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+mediamtx 745 root    3u  IPv6   9671      0t0  UDP *:8000 
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ sudo kill -9 745
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ snap run mediamtx
+2026/01/08 16:48:22 INF MediaMTX 0.1
+
+2026/01/08 16:48:22 INF configuration loaded from /var/snap/mediamtx/common/mediamtx.yml
+2026/01/08 16:48:22 ERR listen udp :8000: bind: address already in use
+2026/01/08 16:48:22 INF waiting for running hooks
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ sudo snap stop mediamtx
+Stopped.
+WARNING: There is 1 new warning. See 'snap warnings'.
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ sudo lsof -i :8000
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ 
+
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ sudo snap stop mediamtx
+Stopped.
+WARNING: There is 1 new warning. See 'snap warnings'.
+srinivas@srinivas-victus-by-hp-gaming-laptop:~$ 
+
+

@@ -1,0 +1,13 @@
+MAV_CMD_DO_SET_SERVO
+channel 9
+PWM 1900
+This is how ArduPilot cargo release works.
+
+You only need:
+
+SERVO9_FUNCTION = 1 (or GPIO)
+
+SERVO9_MIN/MAX calibrated
+
+You already coded the correct trigger.
+

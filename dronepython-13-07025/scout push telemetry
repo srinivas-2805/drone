@@ -1,0 +1,13 @@
+def push_telemetry(msg, idx, field, value):
+    now = time.time()
+    key = f"{msg}_{field}"
+    if now - last_push.get(key, 0) < 1:
+        return
+    last_push[key] = now
+
+    db.reference(f"drones/{DRONE_ROLE}/telemetry/{msg}/{field}").set({
+        "value": value,
+        "time": datetime.utcnow().isoformat()
+    })
+
+    telemetry_buffer = {}

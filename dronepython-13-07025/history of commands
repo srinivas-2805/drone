@@ -1,0 +1,293 @@
+1  cd Downloads
+    2  ls
+    3  sudo dpkg -i google-chrome-stable_current_amd64.deb 
+    4  sudo dpkg -i code_1.107.1-1765982436_amd64.deb 
+    5  nvidia-smi
+    6  lspci | grep -i nvidia
+    7  ubuntu-drivers devices
+    8  sudo add-apt-repository main
+    9  sudo add-apt-repository restricted
+   10  sudo add-apt-repository universe
+   11  sudo add-apt-repository multiverse
+   12  sudo apt update
+   13  sudo apt install ubuntu-drivers-common software-properties-common
+   14  sudo dpkg --configure -a
+   15  sudo apt --fix-broken install
+   16  sudo apt update
+   17  sudo apt install ubuntu-drivers-common software-properties-common
+   18  ubuntu-drivers devices
+   19  sudo apt install nvidia-driver-580-open
+   20  sudo reboot
+   21  nvidia-smi
+   22  clear
+   23  sudo apt update
+   24  sudo apt upgrade -y
+   25  sudo add-apt-repository ppa:obsproject/obs-studio
+   26  sudo apt update
+   27  sudo apt install obs-studio -y
+   28  df -h
+   29  sudo apt update
+   30  sudo apt upgrade
+   31  curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+   32  sudo apt update
+   33  sudo apt install -y curl
+   34  curl --version
+   35  curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+   36  sudo apt install -y nodejs
+   37  node -v
+   38  npm -v
+   39  sudo apt update && sudo apt upgrade -y
+   40  sudo apt install -y build-essential cmake git curl wget unzip htop net-tools
+   41  sudo apt install -y python3 python3-pip python3-venv python-is-python3
+   42  sudo snap install mediamtx
+   43  snap run mediamtx
+   44  sudo lsof -i :8000
+   45  sudo kill -9 11682
+   46  snap run mediamtx
+   47  sudo snap stop mediamtx
+   48  sudo snap services mediamtx
+   49  sudo lsof -i :8000
+   50  snap run mediamtx
+   51  snap stop mediamtx
+   52  clear
+   53  v4l2-ctl --list-devices
+   54  sudo apt install v4l-utils
+   55  v4l2-ctl --list-devices
+   56  nvidia-smi
+   57  python3 -m venv venv
+   58  source venv/bin/activate
+   59  pip install --upgrade pip
+   60  pip install ultralytics opencv-python pymavlink firebase-admin numpy torch torchvision torchaudio pyserial
+   61  python -c "import cv2, torch, ultralytics, pymavlink, firebase_admin"
+   62  clear
+   63  npm install
+   64  npm start
+   65  clear
+   66  python3 -m venv venv
+   67  source venv/bin/activate
+   68  pip install --upgrade pip
+   69  pip install     pymavlink     fastkml     shapely     pyproj     lxml     numpy
+   70  python3 -m venv env
+   71  source env/bin/activate
+   72  rm -rf venv
+   73  pip install --upgrade pip
+   74  deactivate
+   75  cd ~/dronepython-13-07025/waypoints
+   76  rm -rf venv env
+   77  ls
+   78  python3 -m venv venv
+   79  source venv/bin/activate
+   80  which python
+   81  which pip
+   82  pip install --upgrade pip
+   83  pip install pymavlink fastkml shapely pyproj lxml numpy
+   84  python -c "import pymavlink, fastkml, shapely, pyproj; print('READY')"
+   85  ython3 -m venv venv
+   86  python3 -m venv venv
+   87  ource venv/bin/activate
+   88  source venv/bin/activate
+   89  python3 ./clean_upload.py
+   90  clear
+   91  python3 -m venv venv
+   92  source venv/bin/activate
+   93  python3 ./clean_upload.py
+   94  clear
+   95  python3 -m venv venv
+   96  source venv/bin/activate
+   97  python ./clean_upload.py
+   98  source venv/bin/activate
+   99  python ./clean_upload.py
+  100  source venv/bin/activate
+  101  python ./clean_upload.py
+  102  python3 -m venv venv
+  103  source venv/bin/activate
+  104  python ./clean_upload.py
+  105  clear
+  106  python ./clean_upload.py
+  107  python3 ./clean_upload.py
+  108  source venv/bin/activate
+  109  python clean_upload.py
+  110  source venv/bin/activate
+  111  python clean_upload.py
+  112  clear
+  113  python3 -m venv venv
+  114  source venv/bin/activate
+  115  python3 ./scout_drone.py
+  116  sudo apt update
+  117  sudo apt install -y     python3-pip     python3-venv     build-essential     libgeos-dev     gdal-bin     libproj-dev     proj-data     proj-bin     libxml2-dev     libxslt1-dev
+  118  clear
+  119  cd ~/ardupilot
+  120  sim_vehicle.py -v ArduCopter --map --console --out=udp:127.0.0.1:14550
+  121  cd ~
+  122  sudo apt update
+  123  sudo apt install -y git
+  124  git clone https://github.com/ArduPilot/ardupilot.git
+  125  cd ardupilot
+  126  Tools/environment_install/install-prereqs-ubuntu.sh -y
+  127  clear
+  128  Tools/environment_install/install-prereqs-ubuntu.sh -y
+  129  cd ~/ardupilot
+  130  sim_vehicle.py -v ArduCopter --map --console --out=udp:127.0.0.1:14550
+  131  ls ~
+  132  ls ~/ardupilot
+  133  cd ~/ardupilot
+  134  Tools/autotest/sim_vehicle.py -v ArduCopter --map --console --out=udp:127.0.0.1:14550
+  135  cd ~/ardupilot
+  136  git submodule update --init --recursive
+  137  Tools/environment_install/install-prereqs-ubuntu.sh -y
+  138  . ~/.profile
+  139  cd ~/ardupilot
+  140  Tools/autotest/sim_vehicle.py -v ArduCopter --map --console --out=udp:127.0.0.1:14550
+  141  cd ~/ardupilot
+  142  # Clean broken submodules
+  143  git submodule deinit -f .
+  144  rm -rf modules/DroneCAN
+  145  rm -rf modules/mavlink
+  146  # Re-fetch everything properly
+  147  git submodule update --init --recursive
+  148  Tools/environment_install/install-prereqs-ubuntu.sh -y
+  149  . ~/.profile
+  150  cd ~/ardupilot
+  151  rm -rf build
+  152  Tools/autotest/sim_vehicle.py -v ArduCopter --map --console --out=udp:127.0.0.1:14550
+  153  source ~/dronepython-13-07025/waypoints/venv/bin/activate
+  154  python - <<EOF
+  155  from pymavlink import mavutil
+  156  m = mavutil.mavlink_connection("udp:0.0.0.0:14550")
+  157  m.wait_heartbeat()
+  158  print("MAVLink Connected")
+  159  EOF
+  160  ps aux | grep sim_vehicle
+  161  sudo fuser -k 14550/udp
+  162  sudo fuser -k 14560/udp
+  163  ss -lunp | grep 14550
+  164  sudo tcpdump -i any udp port 14550
+  165  ip a | grep 192.
+  166  ip a
+  167  mavproxy.py --master=udp:0.0.0.0:14550
+  168  pkill -f sim_vehicle.py
+  169  pkill -f arducopter
+  170  pkill -f mavproxy
+  171  ps aux | grep ardupilot
+  172  kill -9 31663
+  173  kill -9 9080
+  174  sudo apt update
+  175  sudo apt install -y mavproxy
+  176  sudo apt update
+  177  sudo apt install -y mavproxy
+  178  sudo apt install -y python3-pip python3-dev
+  179  pip3 install --user MAVProxy
+  180  mavproxy.py --master=udp:0.0.0.0:14550
+  181  ls ~/.local/bin
+  182  echo 'export PATH=$PATH:$HOME/.local/bin' >> ~/.bashrc
+  183  source ~/.bashrc
+  184  which mavproxy.py
+  185  mavproxy.py --master=udp:0.0.0.0:14550
+  186  ip a
+  187  sudo tcpdump -i enxcee5f48db4f6 udp port 14550
+  188  python3 -m venv venv
+  189  source venv/bin/activate
+  190  python3 ./scout_drone.py
+  191  mavproxy.py --master=udp:0.0.0.0:14550
+  192  clear
+  193  python3 ./scout_drone.py
+  194  python3 -m venv venv
+  195  source venv/bin/activate
+  196  python3 ./clean_upload.py
+  197  clear
+  198  source venv/bin/activate
+  199  ffplay rtsp://localhost:8554/drone
+  200  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video1 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+  201  sudo apt update
+  202  sudo apt install -y ffmpeg
+  203  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video1 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+  204  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video0 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+  205  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video2 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+  206  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video3 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+  207  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video2 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+  208  sudo ufw status
+  209  iw dev
+  210  sudo apt install iw
+  211  iw dev
+  212  sudo ethtool -k wlp0s20f3 | grep offload
+  213  sudo apt update
+  214  sudo apt install -y ethtool
+  215  sudo ethtool -K wlp0s20f3 gro off gso off tso off
+  216  sudo sysctl -w net.ipv4.conf.default.rp_filter=0
+  217  sudo iptables -A INPUT -p udp --dport 14550 -j ACCEPT
+  218  sudo tcpdump -i any udp port 14550
+  219  v4l2-ctl --list-devices
+  220  snap run mediamtx
+  221  kill -9 8000
+  222  sudo lsof -i :8000
+  223  sudo kill -9 745
+  224  snap run mediamtx
+  225  sudo snap stop mediamtx
+  226  sudo lsof -i :8000
+  227  sudo pkill -9 mediamtx
+  228  snap run mediamtx
+  229  python3 -m venv venv
+  230  source venv/bin/activate
+  231  python3 -m venv venv
+  232  source venv/bin/activate
+  233  python3 ./clean_upload.py
+  234  python3 ./scout_drone.py
+  235  clear
+  236  python3 ./scout_drone.py
+  237  python3 -m venv venv
+  238  source venv/bin/activate
+  239  python3 ./scout_drone.py
+  240  clear
+  241  history
+  242  sudo lsof -i :8000
+  243  sudo kill -9 739
+  244  snap run mediamtx
+  245  sudo lsof -i :8000
+  246  sudo kill -9 2640
+  247  sudo snap stop mediamtx
+  248  snap run mediamtx
+  249  sudo snap stop mediamtx
+  250  python3 -m venv venv
+  251  source venv/bin/activate
+  252  python3 ./clean_upload.py
+  253  clear
+  254  python3 ./clean_upload.py
+  255  clear
+  256  python3 ./clean_upload.py
+  257  python3 -m venv venv
+  258  source venv/bin/activate
+  259  python3 ./scout_drone.py
+  260  python3 -m venv venv
+  261  source venv/bin/activate
+  262  python3 ./clean_upload.py
+  263  snap run mediamtx
+  264  sudo lsof -i :8000
+  265  sudo kill -9 739
+  266  sudo snap stop mediamtx
+  267  sudo lsof -i :8000
+  268  2026/01/08 16:46:19 INF MediaMTX 0.1
+  269  snap run mediamtx
+  270  sudo snap stop mediamtx
+  271  ffplay rtsp://localhost:8554/drone
+  272  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video2 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+  273  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -framerate 30 -i /dev/video2 -c:v copy -f rtsp rtsp://127.0.0.1:8554/drone
+  274  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -framerate 30 -i /dev/video3 -c:v copy -f rtsp rtsp://127.0.0.1:8554/drone
+  275  v4l2-ctl --list-devices
+  276  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -framerate 30 -i /dev/video2 -c:v copy -f rtsp rtsp://127.0.0.1:8554/drone
+  277  ffplay rtsp://localhost:8554/drone
+  278  ython3 -m venv venv
+  279  python3 -m venv venv
+  280  source venv/bin/activate
+  281  python3 ./clean_upload.py
+  282  python3 -m venv venv
+  283  python3 -m venv venv
+  284  source venv/bin/activate
+  285  python3 clean_upload.py 
+  286  source venv/bin/activate
+  287  python3 clean_upload.py 
+  288  snap run mediamtx
+  289  sudo snap stop mediamtx
+  290  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video2 -vcodec libx264 -preset ultrafast -tune zerolatency -f rtsp rtsp://localhost:8554/drone
+  291  ffmpeg -f v4l2 -input_format mjpeg -video_size 1280x720 -framerate 30 -i /dev/video2 -c:v copy -f rtsp rtsp://127.0.0.1:8554/drone
+  292  history
+srinivas@srinivas-victus-by-hp-gaming-laptop
