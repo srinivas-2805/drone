@@ -1,0 +1,3 @@
+[submodule "dronepython-13-07025/drone-dashboard"]
+	path = dronepython-13-07025/drone-dashboard
+	url = https://github.com/srinivas-2805/drone-dashboard.git
